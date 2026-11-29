@@ -1,6 +1,6 @@
-# Half-Life for iPhone: Half-Life, Opposing Force and Blue Shift (Xash3D FWGS)
+# Half-Life for iPhone: Half-Life, Opposing Force, Blue Shift and Counter-Strike 1.6 (Xash3D FWGS)
 
-Play **Half-Life** (1998) and its expansions **Half-Life: Opposing Force** and **Half-Life: Blue Shift** on iPhone, with touch controls, in one app. It's an unofficial port of [Xash3D FWGS](https://github.com/FWGS/xash3d-fwgs), the open-source engine that runs Half-Life, with the game code from [hlsdk-portable](https://github.com/FWGS/hlsdk-portable). Half-Life co-op, deathmatch modes and Counter-Strike 1.6 are in there too, as experimental extras.
+Play **Half-Life** (1998), its expansions **Half-Life: Opposing Force** and **Half-Life: Blue Shift**, and **Counter-Strike 1.6** on iPhone, with touch controls, in one app. It's an unofficial port of [Xash3D FWGS](https://github.com/FWGS/xash3d-fwgs), the open-source engine that runs Half-Life, with the game code from [hlsdk-portable](https://github.com/FWGS/hlsdk-portable). Half-Life co-op and deathmatch modes are in there too. Counter-Strike and the multiplayer modes are the least tested parts.
 
 <img src="https://raw.githubusercontent.com/sithewok13-dev/xash3d-fwgs/master/docs/ios/screenshots/gargantua.jpg" width="100%" alt="Surface Tension: a Gargantua charges through rocket smoke towards Gordon's rocket launcher">
 
@@ -24,14 +24,14 @@ AltStore here means AltStore Classic; AltStore PAL can't install it. The *iOS la
 
 ## Cool features
 
-- **Three games, one app:** Half-Life, Opposing Force and Blue Shift, picked on a *Choose a game* screen that says which folders it found.
+- **Four games, one app:** Half-Life, Opposing Force, Blue Shift and **Counter-Strike 1.6** (experimental), picked on a *Choose a game* screen that says which folders it found.
 - **Touch controls** built for a phone: a move stick wherever your left thumb lands, drag anywhere to aim, FIRE, ALT fire, JUMP, DUCK, USE, RELOAD and a flashlight button.
 - **A weapon wheel:** slide your thumb from NEXT WPN and pick any weapon by its icon, with its ammo shown.
 - **Quick save and quick load** with a short hold, so a stray tap never loses your progress.
 - **Metal graphics** on iOS 18 and newer, at **60 or 120 frames a second**.
 - **Tilt aiming** with the gyro, if you like it.
 - **A camera:** photos, selfies with the characters near you, bursts, and **Action Freeze**, which stops the game so you can fly a camera round the moment.
-- **A cheat** (`sithewok`): god mode, every weapon, noclip, and a chapter list to jump anywhere in the game.
+- **A cheat** (`sithewok`): god mode, every weapon and endless ammo, a cheat menu (noclip, notarget, slow motion, low gravity), and a chapter list to jump anywhere in the game.
 - **Experimental extras:** Half-Life **co-op** for up to 4 players, **Multiplayer Modes** (deathmatch, team deathmatch, capture the flag, gun game and more, with the free Adrenaline Gamer mod's files), and **Counter-Strike 1.6** with your own Steam copy.
 
 [Every control explained](https://github.com/sithewok13-dev/xash3d-fwgs/blob/master/Documentation/ios-release-notes.md#how-to-play-every-control-explained)

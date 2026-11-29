@@ -26,7 +26,7 @@
 
 The first numbered release. It's a **beta**: it has been played on one iPhone only, so expect rough edges (see *Known limitations*).
 
-- **Half-Life, Opposing Force and Blue Shift** in one app, picked on its *Choose a game* screen, which says for each game whether it's ready or which folder is missing.
+- **Half-Life, Opposing Force, Blue Shift and Counter-Strike 1.6** in one app (Counter-Strike experimental), picked on its *Choose a game* screen, which says for each game whether it's ready or which folder is missing.
 - **Touch controls** in the same style as the owner's other iOS ports (Jedi Knight, Serious Sam): a move stick where your left thumb lands, drag to look, FIRE with DUCK, USE and JUMP around it, ALT fire and RELOAD, and LIGHT for the flashlight (in Opposing Force, the night vision).
 - **A weapon wheel:** slide from NEXT WPN and pick a weapon by its HUD icon, with its ammo shown; in single player the game holds still while it's open.
 - **SAVE and LOAD:** tap for the game's save and load menus, hold for a third of a second to quick save or quick load.
