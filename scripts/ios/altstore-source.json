@@ -28,13 +28,13 @@
       "versions": [
         {
           "version": "1.0",
-          "buildVersion": "85",
-          "marketingVersion": "ios-latest",
-          "date": "2026-11-10T02:12:53Z",
-          "localizedDescription": "Test build 85 (Nov 10), the newest before the first numbered release. Test builds can have new bugs.\n\nRelease notes: https://github.com/sithewok13-dev/xash3d-fwgs/releases",
-          "downloadURL": "https://github.com/sithewok13-dev/xash3d-fwgs/releases/download/ios-latest/Xash3D-iOS-unsigned.ipa",
-          "size": 12589796,
-          "sha256": "18033f1619116af3b74da94006c2da362f18559b8eb5e59b4f51bdacde32b527",
+          "buildVersion": "98",
+          "marketingVersion": "ios-v0.1",
+          "date": "2026-11-30T04:16:57Z",
+          "localizedDescription": "The first numbered release. It's a beta: it has been played on one iPhone only, so expect rough edges (see Known limitations).\n- Half-Life, Opposing Force, Blue Shift and Counter-Strike 1.6\n- Touch controls\n- A weapon wheel\n- SAVE and LOAD\n- Metal graphics, up to 120 FPS\n- Tilt aiming (gyro)\n- The camera\n- The cheat\n\nFull notes: https://github.com/sithewok13-dev/xash3d-fwgs/releases/tag/ios-v0.1",
+          "downloadURL": "https://github.com/sithewok13-dev/xash3d-fwgs/releases/download/ios-v0.1/Xash3D-iOS-unsigned.ipa",
+          "size": 12599595,
+          "sha256": "5485012d37ed8c29048565a9824dc8814cd7e832e6710069a86b71d93e6eda43",
           "minOSVersion": "12.0"
         }
       ],
@@ -48,10 +48,10 @@
         }
       },
       "version": "1.0",
-      "versionDate": "2026-11-10T02:12:53Z",
-      "versionDescription": "Test build 85 (Nov 10), the newest before the first numbered release. Test builds can have new bugs.\n\nRelease notes: https://github.com/sithewok13-dev/xash3d-fwgs/releases",
-      "downloadURL": "https://github.com/sithewok13-dev/xash3d-fwgs/releases/download/ios-latest/Xash3D-iOS-unsigned.ipa",
-      "size": 12589796
+      "versionDate": "2026-11-30T04:16:57Z",
+      "versionDescription": "The first numbered release. It's a beta: it has been played on one iPhone only, so expect rough edges (see Known limitations).\n- Half-Life, Opposing Force, Blue Shift and Counter-Strike 1.6\n- Touch controls\n- A weapon wheel\n- SAVE and LOAD\n- Metal graphics, up to 120 FPS\n- Tilt aiming (gyro)\n- The camera\n- The cheat\n\nFull notes: https://github.com/sithewok13-dev/xash3d-fwgs/releases/tag/ios-v0.1",
+      "downloadURL": "https://github.com/sithewok13-dev/xash3d-fwgs/releases/download/ios-v0.1/Xash3D-iOS-unsigned.ipa",
+      "size": 12599595
     }
   ],
   "news": []
