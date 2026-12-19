@@ -63,8 +63,9 @@ The same touch controls as the OpenJKDF2 (Jedi Knight) and Serious Sam iOS ports
   holds still while it's open.
 - **MENU:** tap opens the game menu. Hold 0.45 s for the tray: GYRO (tap OFF/on; hold
   for MODE TOUCH/ALWAYS and gyro speed 1/1.5/2/3x, default 1.5x), SENS (0.5, 0.75, 1,
-  1.25, 1.5, 2x; hold for 1x), RUN, OPACITY (tap: a slider, 20-100% in 5% steps; hold:
-  100%), FPS (tap shows/hides the overlay's readout, 13 pt
+  1.25, 1.5, 2x; hold for 1x), RUN, BUTTONS (tap: a panel with OPACITY, a slider, 20-100% in 5% steps; MOVE &
+  SIZE, the editor below; ICON, the app's icon, when the app has two or more; hold:
+  100% and every button back in its place and size, not the icon), FPS (tap shows/hides the overlay's readout, 13 pt
   "60 FPS" under SAVE and LOAD, hidden while the tray is open; the engine's tiny
   `cl_showfps` text in the corner is always kept off; hold 0.45 s to switch 60 <-> 120 frames a
   second, default 60: the screen is asked for that rate and fps_max follows it), CAMERA (tap shows/hides the camera button; hold for CLEAN, HUD, HUD+BTNS,
@@ -72,6 +73,19 @@ The same touch controls as the OpenJKDF2 (Jedi Knight) and Serious Sam iOS ports
   and GAMES. Settings are remembered; the cheat starts off each launch. Under the tray,
   small and grey, the build stamp, e.g. `build 123 · Nov 9` (the CI run that built it
   and its date, UTC; `build dev` for a local build), also on the game picker. TAPS (touch debugging marks) is off the tray: console `ios_taps`.
+- **MOVE & SIZE** (BUTTONS' panel; the DOOM 3 port's standard): the game holds still,
+  every button in play (MENU too) shows with a dashed ring and can be dragged on its
+  own; a drop is kept in the safe area, clear of the corners, the Dynamic Island and the
+  other buttons (`IOSTouchLayout.c`, plain C; test in
+  `engine/platform/ios/test/IOSTouchLayoutTest.c`). Tap a button = picked (gold ring),
+  SIZE 70-150% in 5% steps sizes it; empty screen or ALL = every button. Double tap =
+  that one back; RESET held 0.5 s = all back; DONE. Kept per screen size in
+  NSUserDefaults `iosTouchButtonOffsets_<w>x<h>` (the FIRE cluster's moves as if not
+  swapped). MENU's tray still hangs from MENU's normal place.
+- **ICON** (BUTTONS' panel, only with Info.plist's `SWIconChoices` of 2+ names): the PNGs
+  in `engine/platform/ios/icons/` (`1-nihilanth.png` first, the app's icon) are made into
+  an asset catalog by `scripts/ios/icon_choices.sh` (run from `createipa.sh`); a tap is
+  `setAlternateIconName`; what iOS answers goes to engine.log ("iOS: icon: ...").
 - **Cheat:** the tray's CHEAT (shows the λ button and switches the cheat on; again,
   hides it and switches it off), or type `sithewok` in the console. Hold λ 0.5 s to
   switch it off or on. It gives god mode, all weapons and endless ammo (full

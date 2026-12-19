@@ -31,7 +31,7 @@ The first numbered release. It's a **beta**: it has been played on one iPhone on
 - **A weapon wheel:** slide from NEXT WPN and pick a weapon by its HUD icon, with its ammo shown; in single player the game holds still while it's open.
 - **SAVE and LOAD:** tap for the game's save and load menus, hold for a third of a second to quick save or quick load.
 - **Metal graphics, up to 120 FPS:** the game draws with Metal on iOS 18 and newer (OpenGL ES 3.0 through ANGLE), and runs at 60 or 120 frames a second (hold FPS in MENU's tray).
-- **Tilt aiming (gyro)**, off until you switch it on, and controls you can make fainter (OPACITY) or mirror to the other side (CTRL).
+- **Tilt aiming (gyro)**, off until you switch it on, controls you can make fainter, move anywhere and resize (BUTTONS) or mirror to the other side (CTRL), and four app icons to pick from.
 - **The camera:** photos, selfies with the characters near you, bursts, a cinematic burst, and Action Freeze, a free camera around a frozen moment.
 - **The cheat** (`sithewok`): god mode, all weapons and endless ammo, a menu with noclip, notarget, slow motion and low gravity, and LEVEL to jump to any chapter.
 - **Experimental extras, with the least testing:** Half-Life co-op for up to 4 players, Counter-Strike 1.6 (with your own Steam copy), and Multiplayer Modes (deathmatch variants, with the free Adrenaline Gamer mod's files). See *Playing with friends* below, and *Known limitations*: playing between two devices may not work yet.
@@ -47,7 +47,7 @@ Where everything is (on a phone, turn it sideways to see the whole picture):
 ```
  NEXT  LIGHT          [camera]     λ       SAVE   LOAD   MENU
  WPN                                          60 FPS
-   [GYRO] [SENS] [RUN] [OPACITY] [FPS] [CAMERA] [CHEAT] [LEVEL] [CTRL] [CONSOLE] [GAMES]
+   [GYRO] [SENS] [RUN] [BUTTONS] [FPS] [CAMERA] [CHEAT] [LEVEL] [CTRL] [CONSOLE] [GAMES]
                            (MENU's tray, while it's open)
                                                             RELOAD
                                                      JUMP
@@ -89,7 +89,11 @@ Exact positions shift a little to fit your screen; the buttons stay clear of the
 - **GYRO:** tilt aiming on or off (see below). **Hold GYRO** for its options.
 - **SENS:** how fast a drag turns the view: each tap steps through 0.5x, 0.75x, 1x, 1.25x, 1.5x and 2x. **Hold SENS** for the default, 1x.
 - **RUN:** always run (lit) or walk unless the stick is pushed up to `^^` (the default).
-- **OPACITY:** a tap opens a slider under the tray to make the controls fainter, from 20% to 100% in 5% steps, live. **Hold OPACITY** for full strength again. The tray itself and the wheel stay at full strength.
+- **BUTTONS:** a tap opens a small panel under the tray:
+  - **OPACITY:** a slider to make the controls fainter, from 20% to 100% in 5% steps, live. The tray itself and the wheel stay at full strength.
+  - **MOVE & SIZE:** move and resize the buttons. The game holds still and every button shows with a ring. Drag any button where you like (it's kept on screen, clear of the notch and the other buttons). Tap a button to pick it (gold ring), then use the SIZE slider (70% to 150%) to size just that one; tap an empty spot or ALL to size every button at once. Double-tap a button to put it back. Hold RESET to put every button back. DONE when you're finished. Your layout is remembered.
+  - **ICON:** the app's icon on your home screen: Nihilanth (the default), the G-Man, a scientist or a security guard. Tap one to use it (iOS shows a short notice); tap the word ICON for the default.
+  - **Hold BUTTONS** to put everything back: 100% opacity and every button in its place and size (the icon stays as it is).
 - **FPS:** shows the frame rate, in small white text under SAVE and LOAD while you play (not while the tray is open). **Hold FPS** to switch between 60 and 120 frames a second.
 - **CAMERA:** shows or hides the camera button. **Hold CAMERA** for its options (see *The camera*).
 - **CHEAT:** switches the cheat on and shows its λ button; tapped again, the cheat goes off and the button goes away.

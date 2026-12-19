@@ -45,6 +45,13 @@ if [ -d "$BUILDDIR" ]; then
     cd ../../../../ || exit 1
 
     ./waf build install --destdir="$BUILDDIR/ios/xash3d.app"
+
+    # the app's icon, and the icons a player can pick (BUTTONS' panel, ICON):
+    # engine/platform/ios/icons/1-<name>.png... (the first is the app's
+    # icon), made into an asset catalog with actool, before signing
+    MINOS=$(plutil -extract MinimumOSVersion raw -o - "$BUILDDIR/ios/xash3d.app/Info.plist") || exit 1
+    sh scripts/ios/icon_choices.sh engine/platform/ios/icons "$BUILDDIR/ios/xash3d.app" \
+        "$BUILDDIR/ios/icons-work" "$MINOS" || exit 1
     #echo "Generating dSYMs"
     #find "$BUILDDIR/ios/xash3d.app" -name "*.dylib" -type f -exec dsymutil {} \;
     #dsymutil "$BUILDDIR/ios/xash3d.app/xash"
