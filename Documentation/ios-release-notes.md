@@ -92,7 +92,7 @@ Exact positions shift a little to fit your screen; the buttons stay clear of the
 - **BUTTONS:** a tap opens a small panel under the tray:
   - **OPACITY:** a slider to make the controls fainter, from 20% to 100% in 5% steps, live. The tray itself and the wheel stay at full strength.
   - **MOVE & SIZE:** move and resize the buttons. The game holds still and every button shows with a ring. Drag any button where you like (it's kept on screen, clear of the notch and the other buttons). Tap a button to pick it (gold ring), then use the SIZE slider (70% to 150%) to size just that one; tap an empty spot or ALL to size every button at once. Double-tap a button to put it back. Hold RESET to put every button back. DONE when you're finished. Your layout is remembered.
-  - **ICON:** the app's icon on your home screen: the G-Man (the default), the Nihilanth, a scientist or a security guard. Tap one to use it (iOS shows a short notice); tap the word ICON for the default.
+  - **ICON:** the app's icon on your home screen: the G-Man (the default), the Nihilanth, a scientist, a security guard or Gordon Freeman. Tap one to use it (iOS shows a short notice); tap the word ICON for the default.
   - **Hold BUTTONS** to put everything back: 100% opacity and every button in its place and size (the icon stays as it is).
 - **FPS:** shows the frame rate, in small white text under SAVE and LOAD while you play (not while the tray is open). **Hold FPS** to switch between 60 and 120 frames a second.
 - **CAMERA:** shows or hides the camera button. **Hold CAMERA** for its options (see *The camera*).
