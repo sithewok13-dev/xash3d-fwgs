@@ -81,9 +81,14 @@ if [ $n -ge 2 ]; then
             cp "$s/180.png" "$APP/${name}60x60@3x.png"
             cp "$s/152.png" "$APP/${name}76x76@2x~ipad.png"
             cp "$s/167.png" "$APP/${name}83.5x83.5@2x~ipad.png"
-            $PB -c "Add :CFBundleIcons:CFBundleAlternateIcons:$name:CFBundleIconFiles array" \
-                -c "Add :CFBundleIcons:CFBundleAlternateIcons:$name:CFBundleIconFiles:0 string ${name}60x60" "$PLIST"
-            if $PB -c "Print :CFBundleIcons~ipad:CFBundleAlternateIcons:$name" "$PLIST" >/dev/null 2>&1; then
+            # (actool already lists them for an older minimum iOS, as 12.0:
+            # then they're kept as it wrote them)
+            if ! $PB -c "Print :CFBundleIcons:CFBundleAlternateIcons:$name:CFBundleIconFiles" "$PLIST" >/dev/null 2>&1; then
+                $PB -c "Add :CFBundleIcons:CFBundleAlternateIcons:$name:CFBundleIconFiles array" \
+                    -c "Add :CFBundleIcons:CFBundleAlternateIcons:$name:CFBundleIconFiles:0 string ${name}60x60" "$PLIST"
+            fi
+            if $PB -c "Print :CFBundleIcons~ipad:CFBundleAlternateIcons:$name" "$PLIST" >/dev/null 2>&1 \
+                && ! $PB -c "Print :CFBundleIcons~ipad:CFBundleAlternateIcons:$name:CFBundleIconFiles" "$PLIST" >/dev/null 2>&1; then
                 $PB -c "Add :CFBundleIcons~ipad:CFBundleAlternateIcons:$name:CFBundleIconFiles array" \
                     -c "Add :CFBundleIcons~ipad:CFBundleAlternateIcons:$name:CFBundleIconFiles:0 string ${name}60x60" \
                     -c "Add :CFBundleIcons~ipad:CFBundleAlternateIcons:$name:CFBundleIconFiles:1 string ${name}76x76" \
