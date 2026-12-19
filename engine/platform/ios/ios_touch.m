@@ -109,6 +109,8 @@ int IOS_Angle_FellBack( void );
 #define IOSTOUCH_WHEEL_R1_MAX 200.0
 #define IOSTOUCH_WHEEL_R0_FRAC 0.40
 #define IOSTOUCH_WHEEL_POP 8.0
+#define IOSTOUCH_WHEEL_ICON_AT 0.64   // where across the ring the icons sit (0 inner, 1 outer)
+#define IOSTOUCH_WHEEL_COUNT_AT 0.24  // and the ammo
 #define IOSTOUCH_WHEEL_MAX 32
 #define IOSTOUCH_WHEEL_CANCEL (-2)
 // Gyro
@@ -651,6 +653,7 @@ static void SaveGyro( void )
 	UIImageView *wheel_big;              // the picked weapon's icon, in the middle
 	CAShapeLayer *wheel_slices[IOSTOUCH_WHEEL_MAX];
 	UIView *wheel_cells[IOSTOUCH_WHEEL_MAX];
+	UILabel *wheel_counts[IOSTOUCH_WHEEL_MAX];  // each slice's ammo, nearer the middle
 	NSMutableDictionary *icon_cache;
 
 	// CHEAT's menu, made the first time it opens
@@ -1900,7 +1903,8 @@ static UIBezierPath *SectorPath( CGPoint c, CGFloat r0, CGFloat r1, CGFloat a0, 
 	for( int i = 0; i < wheel_n; i++ )
 	{
 		CGFloat a0, a1, mid, pop = i == wheel_pick ? IOSTOUCH_WHEEL_POP : 0.0;
-		CGFloat rm = ( wheel_r0 + wheel_r1 ) * 0.5 + pop;
+		CGFloat ri = wheel_r0 + ( wheel_r1 - wheel_r0 ) * IOSTOUCH_WHEEL_ICON_AT + pop;
+		CGFloat rc = wheel_r0 + ( wheel_r1 - wheel_r0 ) * IOSTOUCH_WHEEL_COUNT_AT + pop;
 		const ios_wheel_item_t *it = &wheel_items[i];
 
 		WheelSlice( i, &a0, &a1 );
@@ -1908,12 +1912,19 @@ static UIBezierPath *SectorPath( CGPoint c, CGFloat r0, CGFloat r1, CGFloat a0, 
 
 		wheel_slices[i].path = SectorPath( CGPointMake( wheel_center.x + pop * cos( mid ), wheel_center.y + pop * sin( mid )),
 			wheel_r0, wheel_r1, a0 + 0.8, a1 - 0.8 ).CGPath;
-		wheel_slices[i].fillColor = ( i == wheel_pick ? HudOrange( 0.38 ) :
-			( it->current ? HudOrange( 0.14 ) : [UIColor colorWithWhite:1.0 alpha:0.05] )).CGColor;
-		wheel_slices[i].strokeColor = ( i == wheel_pick ? HudOrange( 1.0 ) : [UIColor colorWithWhite:1.0 alpha:0.14] ).CGColor;
+		// thin orange lines between the slices; the picked one lit
+		// orange with a soft glow
+		wheel_slices[i].fillColor = ( i == wheel_pick ? HudOrange( 0.36 ) :
+			( it->current ? HudOrange( 0.12 ) : [UIColor clearColor] )).CGColor;
+		wheel_slices[i].strokeColor = HudOrange( i == wheel_pick ? 1.0 : 0.45 ).CGColor;
 		wheel_slices[i].lineWidth = i == wheel_pick ? 2.0 : 1.0;
-		wheel_cells[i].center = CGPointMake( wheel_center.x + rm * cos( mid ), wheel_center.y + rm * sin( mid ));
+		wheel_slices[i].shadowColor = HudOrange( 1.0 ).CGColor;
+		wheel_slices[i].shadowOffset = CGSizeZero;
+		wheel_slices[i].shadowRadius = 10;
+		wheel_slices[i].shadowOpacity = i == wheel_pick ? 0.8 : 0.0;
+		wheel_cells[i].center = CGPointMake( wheel_center.x + ri * cos( mid ), wheel_center.y + ri * sin( mid ));
 		wheel_cells[i].transform = i == wheel_pick ? CGAffineTransformMakeScale( 1.12, 1.12 ) : CGAffineTransformIdentity;
+		wheel_counts[i].center = CGPointMake( wheel_center.x + rc * cos( mid ), wheel_center.y + rc * sin( mid ));
 
 		if( shown < 0 && it->current )
 			shown = i;
@@ -1994,15 +2005,15 @@ static UIBezierPath *SectorPath( CGPoint c, CGFloat r0, CGFloat r1, CGFloat a0, 
 	CAShapeLayer *tint = [CAShapeLayer layer];
 	tint.path = ring.CGPath;
 	tint.fillColor = [UIColor colorWithWhite:0.0 alpha:0.35].CGColor;
-	tint.strokeColor = HudOrange( 0.55 ).CGColor;
-	tint.lineWidth = 1.5;
+	tint.strokeColor = HudOrange( 0.85 ).CGColor;
+	tint.lineWidth = 2.0;
 	[wheel.layer addSublayer:tint];
 
 	CAShapeLayer *hub = [CAShapeLayer layer];
 	hub.path = [UIBezierPath bezierPathWithArcCenter:wheel_center radius:wheel_r0 - 4 startAngle:0 endAngle:2 * M_PI clockwise:YES].CGPath;
 	hub.fillColor = [UIColor colorWithWhite:0.0 alpha:0.45].CGColor;
-	hub.strokeColor = HudOrange( 0.35 ).CGColor;
-	hub.lineWidth = 1.0;
+	hub.strokeColor = HudOrange( 0.85 ).CGColor;
+	hub.lineWidth = 2.0;
 	[wheel.layer addSublayer:hub];
 
 	for( int i = 0; i < wheel_n; i++ )
@@ -2016,13 +2027,13 @@ static UIBezierPath *SectorPath( CGPoint c, CGFloat r0, CGFloat r1, CGFloat a0, 
 		wheel_slices[i] = [CAShapeLayer layer];
 		[wheel.layer addSublayer:wheel_slices[i]];
 
-		// the icon as big as the slice allows (HUD icons are wide, about
-		// 4:1), the ammo under it
+		// the icon as big as the slice allows out where it's widest (HUD
+		// icons are wide, about 4:1), the ammo nearer the middle
 		WheelSlice( i, &a0, &a1 );
-		chord = 2.0 * ( wheel_r0 + wheel_r1 ) * 0.5 * sin(( a1 - a0 ) * 0.5 * M_PI / 180.0 );
-		cw = MIN( wheel_r1 - wheel_r0 - 8.0, chord * 1.15 );
-		ch = MIN( cw * 0.42, chord * 0.62 );
-		cell = [[[UIView alloc] initWithFrame:CGRectMake( 0, 0, cw, ch + 14 )] autorelease];
+		chord = 2.0 * ( wheel_r0 + ( wheel_r1 - wheel_r0 ) * IOSTOUCH_WHEEL_ICON_AT ) * sin(( a1 - a0 ) * 0.5 * M_PI / 180.0 );
+		cw = MIN( wheel_r1 - wheel_r0 - 8.0, chord * 1.02 );
+		ch = MIN( cw * 0.42, ( wheel_r1 - wheel_r0 ) * 0.4 );
+		cell = [[[UIView alloc] initWithFrame:CGRectMake( 0, 0, cw, ch )] autorelease];
 		cell.alpha = it->has_ammo ? 1.0 : 0.35;
 
 		if( icon )
@@ -2051,14 +2062,24 @@ static UIBezierPath *SectorPath( CGPoint c, CGFloat r0, CGFloat r1, CGFloat a0, 
 		if( it->reserve >= 0 )
 			count = [NSString stringWithFormat:@"%d", it->reserve + ( it->clip > 0 ? it->clip : 0 )];
 
+		// the ammo in the HUD's orange, glowing like its digits
+		wheel_counts[i] = nil;
 		if( count )
 		{
-			UILabel *ammo = [[[UILabel alloc] initWithFrame:CGRectMake( 0, ch, cw, 14 )] autorelease];
+			UILabel *ammo = [[[UILabel alloc] initWithFrame:CGRectMake( 0, 0, 48, 16 )] autorelease];
 			ammo.text = count;
-			ammo.textColor = [UIColor colorWithWhite:1.0 alpha:0.85];
-			ammo.font = [UIFont monospacedDigitSystemFontOfSize:11 weight:UIFontWeightSemibold];
+			ammo.textColor = HudOrange( 1.0 );
+			ammo.font = [UIFont monospacedDigitSystemFontOfSize:13 weight:UIFontWeightBold];
 			ammo.textAlignment = NSTextAlignmentCenter;
-			[cell addSubview:ammo];
+			ammo.adjustsFontSizeToFitWidth = YES;
+			ammo.minimumScaleFactor = 0.6;
+			ammo.alpha = it->has_ammo ? 1.0 : 0.35;
+			ammo.layer.shadowColor = HudOrange( 1.0 ).CGColor;
+			ammo.layer.shadowRadius = 3;
+			ammo.layer.shadowOpacity = 0.6;
+			ammo.layer.shadowOffset = CGSizeZero;
+			wheel_counts[i] = ammo;
+			[wheel addSubview:ammo];
 		}
 
 		wheel_cells[i] = cell;

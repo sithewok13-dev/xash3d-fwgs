@@ -459,8 +459,28 @@ const unsigned char *IOS_WeaponIcon( int id, int *w, int *h )
 	wp->icon = IOS_LoadSpriteRect( path, rect[0], rect[1], rect[2], rect[3] );
 	if( wp->icon )
 	{
+		int i, n = rect[2] * rect[3];
+
 		wp->icon_w = rect[2];
 		wp->icon_h = rect[3];
+
+		// the selected-weapon pictures sit on a dim box (the HUD's
+		// highlight); for the wheel only the weapon: anything dim is
+		// see-through, the rest stretched back to full strength
+		// (premultiplied: colour scaled with the alpha)
+		for( i = 0; i < n; i++ )
+		{
+			byte *o = wp->icon + i * 4;
+			int a = o[3], k = a <= 72 ? 0 : ( a - 72 ) * 255 / ( 255 - 72 );
+
+			if( a > 0 )
+			{
+				o[0] = o[0] * k / a;
+				o[1] = o[1] * k / a;
+				o[2] = o[2] * k / a;
+			}
+			o[3] = k;
+		}
 	}
 
 	*w = wp->icon_w;
