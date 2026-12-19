@@ -686,6 +686,7 @@ static void SaveGyro( void )
 - (int)savePending;
 - (void)countFrame:(CFTimeInterval)now restart:(int)restart;
 - (void)showToast:(NSString *)text;
+- (void)placeToast;
 - (void)setCheat:(int)on;
 - (void)confirmGames;
 - (void)closeConsole;
@@ -1218,6 +1219,7 @@ static CGFloat ButtonAlpha( int i, int on )
 		opacity_slider.value = ctrl_opacity;
 		[self bringSubviewToFront:opacity_panel];
 	}
+	[self placeToast];
 
 	fps_label.hidden = !show_fps || tray_open || seq != SEQ_NONE || freezing || moving;
 
@@ -1264,18 +1266,34 @@ static CGFloat ButtonAlpha( int i, int on )
 
 - (void)showToast:(NSString *)text
 {
-	// a two-line message (a "\n" in it) gets a taller box and longer
-	CGPoint c = toast.center;
-	CGRect f = toast.frame;
+	// a two-line message (a "\n" in it) stays longer
 	int two = [text rangeOfString:@"\n"].location != NSNotFound;
 
 	toast.numberOfLines = two ? 2 : 1;
-	f.size.height = two ? 46 : 28;
-	toast.frame = f;
-	toast.center = c;
 	toast.text = text;
 	toast.hidden = NO;
 	toast_until = CACurrentMediaTime() + ( two ? 5.0 : IOSTOUCH_TOAST_TIME );
+	[self placeToast];
+}
+
+// the message as wide as its words (kept on screen), under the tray's second
+// row -- or under BUTTONS' panel while that's open -- over everything
+- (void)placeToast
+{
+	CGSize size = self.bounds.size;
+	UIEdgeInsets in = [self insets];
+	CGFloat most = size.width - in.left - in.right - 16;
+	CGSize fit = [toast sizeThatFits:CGSizeMake( most - 24, 80 )];
+	CGFloat w = MIN( most, fit.width + 24 ), h = toast.numberOfLines == 1 ? 28 : fit.height + 14;
+	CGFloat y = [self topRowY] + IOSTOUCH_TRAY_DROP * 2 + 10;
+
+	if( toast.hidden )
+		return;
+	if( !opacity_panel.hidden )
+		y = CGRectGetMaxY( opacity_panel.frame ) + 8 + h * 0.5;
+	toast.bounds = CGRectMake( 0, 0, w, h );
+	toast.center = CGPointMake( size.width * 0.5, y );
+	[self bringSubviewToFront:toast];
 }
 
 // GAMES: back to "Choose a game", after a word on what's lost
