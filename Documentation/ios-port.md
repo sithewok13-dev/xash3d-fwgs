@@ -83,7 +83,7 @@ The same touch controls as the OpenJKDF2 (Jedi Knight) and Serious Sam iOS ports
   NSUserDefaults `iosTouchButtonOffsets_<w>x<h>` (the FIRE cluster's moves as if not
   swapped). MENU's tray still hangs from MENU's normal place.
 - **ICON** (BUTTONS' panel, only with Info.plist's `SWIconChoices` of 2+ names): the PNGs
-  in `engine/platform/ios/icons/` (`1-nihilanth.png` first, the app's icon) are made into
+  in `engine/platform/ios/icons/` (`1-gman.png` first, the app's icon) are made into
   an asset catalog by `scripts/ios/icon_choices.sh` (run from `createipa.sh`); a tap is
   `setAlternateIconName`; what iOS answers goes to engine.log ("iOS: icon: ...").
 - **Cheat:** the tray's CHEAT (shows the λ button and switches the cheat on; again,
