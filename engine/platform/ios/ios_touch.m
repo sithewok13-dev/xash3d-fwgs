@@ -1264,9 +1264,18 @@ static CGFloat ButtonAlpha( int i, int on )
 
 - (void)showToast:(NSString *)text
 {
+	// a two-line message (a "\n" in it) gets a taller box and longer
+	CGPoint c = toast.center;
+	CGRect f = toast.frame;
+	int two = [text rangeOfString:@"\n"].location != NSNotFound;
+
+	toast.numberOfLines = two ? 2 : 1;
+	f.size.height = two ? 46 : 28;
+	toast.frame = f;
+	toast.center = c;
 	toast.text = text;
 	toast.hidden = NO;
-	toast_until = CACurrentMediaTime() + IOSTOUCH_TOAST_TIME;
+	toast_until = CACurrentMediaTime() + ( two ? 5.0 : IOSTOUCH_TOAST_TIME );
 }
 
 // GAMES: back to "Choose a game", after a word on what's lost
@@ -2143,9 +2152,21 @@ static UIBezierPath *SectorPath( CGPoint c, CGFloat r0, CGFloat r1, CGFloat a0, 
 
 // ICON: the one in use (iOS's alternate icon; none = the first) ringed
 // gold, the others a thin white edge
+// The icon in use: the last one iOS said OK to (remembered, since iOS can
+// keep reporting the old one until the phone restarts), else iOS's own.
+// nil = the app's first icon.
+static NSString *IconInUse( void )
+{
+	NSString *kept = [[NSUserDefaults standardUserDefaults] stringForKey:@"iosTouchIconChoice"];
+
+	if( kept )
+		return kept.length ? kept : nil;
+	return [UIApplication sharedApplication].alternateIconName;
+}
+
 - (void)refreshIconThumbs
 {
-	NSString *cur = [UIApplication sharedApplication].alternateIconName;
+	NSString *cur = IconInUse( );
 
 	for( UIButton *b in icon_thumbs )
 	{
@@ -2168,7 +2189,7 @@ static UIBezierPath *SectorPath( CGPoint c, CGFloat r0, CGFloat r1, CGFloat a0, 
 		return;
 	{
 		want = b.tag == 0 ? nil : icon_choices[(NSUInteger)b.tag];
-		cur = app.alternateIconName;
+		cur = IconInUse( );
 		if(( !want && !cur ) || ( want && cur && [want isEqualToString:cur] ))
 			return;
 
@@ -2184,6 +2205,11 @@ static UIBezierPath *SectorPath( CGPoint c, CGFloat r0, CGFloat r1, CGFloat a0, 
 				{
 					NSLog( @"ios_touch: icon %@ not set: %@", want ? want : @"(the app's)", error );
 					[self showToast:@"The icon couldn't be changed"];
+				}
+				else
+				{
+					[[NSUserDefaults standardUserDefaults] setObject:want ? want : @"" forKey:@"iosTouchIconChoice"];
+					[self showToast:@"Icon change may need a phone restart to show"];
 				}
 				[self refreshIconThumbs];
 			});
