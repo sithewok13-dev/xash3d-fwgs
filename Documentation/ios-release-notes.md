@@ -12,7 +12,7 @@
   page. Keep each paragraph and list item on one line: a release page turns
   every line break into a visible one.
 -->
-**Half-Life for iOS v0.1**: an unofficial iPhone build of the Xash3D FWGS engine that plays *Half-Life*, *Half-Life: Opposing Force*, *Half-Life: Blue Shift* and, as an experimental extra, *Counter-Strike 1.6*, with touch controls.
+**Half-Life for iOS v0.2**: an unofficial iPhone build of the Xash3D FWGS engine that plays *Half-Life*, *Half-Life: Opposing Force*, *Half-Life: Blue Shift* and, as an experimental extra, *Counter-Strike 1.6*, with touch controls.
 
 **You need your own copy of the games; no game files are included.** You copy the game folders from your Steam copy on a computer: Half-Life is needed for all of them, Opposing Force and Blue Shift are optional (each is its own purchase on Steam).
 
@@ -22,16 +22,22 @@
 
 **New here?** *Known limitations*, *Requirements* and *Install* are near the bottom of this page, just above the download.
 
-### What's in ios-v0.1
+### What's in ios-v0.2
 
-The first numbered release. It's a **beta**: it has been played on one iPhone only, so expect rough edges (see *Known limitations*).
+New since ios-v0.1. It's still a **beta**, played on one iPhone only, so expect rough edges (see *Known limitations*).
+
+- **Move and resize the buttons:** in MENU's tray, OPACITY is now **BUTTONS**. Tap it for a small panel with the OPACITY slider, **MOVE & SIZE** and **ICON**. With MOVE & SIZE the game holds still and you drag any button where you like, and make one button or all of them smaller or bigger (70% to 150%). Your layout is remembered. See *MENU and its hidden tray* below.
+- **A new app icon, and four more to pick from:** the app's icon on your home screen is now the G-Man (it was the Xash3D engine's logo). In BUTTONS' panel, **ICON** lets you switch it to the Nihilanth, a scientist, a security guard or Gordon Freeman, and back. iOS sometimes keeps showing the old icon until the phone is restarted; the app says so (*Icon change may need a phone restart to show*).
+- **The weapon wheel in the HUD's own look:** thin orange lines between the slices, the weapon you're pointing at lit orange with a soft glow, bigger weapon pictures without the dark box behind them, and each weapon's ammo in the HUD's orange digits.
+
+Already in ios-v0.1, the first numbered release:
 
 - **Half-Life, Opposing Force, Blue Shift and Counter-Strike 1.6** in one app (Counter-Strike experimental), picked on its *Choose a game* screen, which says for each game whether it's ready or which folder is missing.
 - **Touch controls** in the same style as the owner's other iOS ports (Jedi Knight, Serious Sam): a move stick where your left thumb lands, drag to look, FIRE with DUCK, USE and JUMP around it, ALT fire and RELOAD, and LIGHT for the flashlight (in Opposing Force, the night vision).
 - **A weapon wheel:** slide from NEXT WPN and pick a weapon by its HUD icon, with its ammo shown; in single player the game holds still while it's open.
 - **SAVE and LOAD:** tap for the game's save and load menus, hold for a third of a second to quick save or quick load.
 - **Metal graphics, up to 120 FPS:** the game draws with Metal on iOS 18 and newer (OpenGL ES 3.0 through ANGLE), and runs at 60 or 120 frames a second (hold FPS in MENU's tray).
-- **Tilt aiming (gyro)**, off until you switch it on, controls you can make fainter, move anywhere and resize (BUTTONS) or mirror to the other side (CTRL), and four app icons to pick from.
+- **Tilt aiming (gyro)**, off until you switch it on, and controls you can make fainter (OPACITY, now in BUTTONS) or mirror to the other side (CTRL).
 - **The camera:** photos, selfies with the characters near you, bursts, a cinematic burst, and Action Freeze, a free camera around a frozen moment.
 - **The cheat** (`sithewok`): god mode, all weapons and endless ammo, a menu with noclip, notarget, slow motion and low gravity, and LEVEL to jump to any chapter.
 - **Experimental extras, with the least testing:** Half-Life co-op for up to 4 players, Counter-Strike 1.6 (with your own Steam copy), and Multiplayer Modes (deathmatch variants, with the free Adrenaline Gamer mod's files). See *Playing with friends* below, and *Known limitations*: playing between two devices may not work yet.
@@ -75,7 +81,7 @@ Exact positions shift a little to fit your screen; the buttons stay clear of the
 
 - **Slide** your thumb from NEXT WPN (about 10 points is enough) and the wheel opens at once: slide towards a weapon and lift to take it.
 - Or **hold** NEXT WPN for a third of a second: the wheel opens and stays open, and you tap a weapon.
-- Each slice is a weapon you have, with its HUD icon. The middle shows the one you're pointing at, its name and its ammo (in the clip | in reserve). Weapons with no ammo are faded.
+- Each slice is a weapon you have, with its HUD icon and its ammo, in the HUD's orange. The middle shows the one you're pointing at, its name and its ammo (in the clip | in reserve). Weapons with no ammo are faded.
 - The gap at the bottom of the wheel cancels. In single player the game holds still while the wheel is open. You feel a tick for each slice.
 
 #### SAVE and LOAD: tap for the menu, hold for a quick one
@@ -92,7 +98,7 @@ Exact positions shift a little to fit your screen; the buttons stay clear of the
 - **BUTTONS:** a tap opens a small panel under the tray:
   - **OPACITY:** a slider to make the controls fainter, from 20% to 100% in 5% steps, live. The tray itself and the wheel stay at full strength.
   - **MOVE & SIZE:** move and resize the buttons. The game holds still and every button shows with a ring. Drag any button where you like (it's kept on screen, clear of the notch and the other buttons). Tap a button to pick it (gold ring), then use the SIZE slider (70% to 150%) to size just that one; tap an empty spot or ALL to size every button at once. Double-tap a button to put it back. Hold RESET to put every button back. DONE when you're finished. Your layout is remembered.
-  - **ICON:** the app's icon on your home screen: the G-Man (the default), the Nihilanth, a scientist, a security guard or Gordon Freeman. Tap one to use it (iOS shows a short notice); tap the word ICON for the default.
+  - **ICON:** the app's icon on your home screen: the G-Man (the default), the Nihilanth, a scientist, a security guard or Gordon Freeman. Tap one to use it (iOS shows a short notice), and it's ringed gold; tap the word ICON for the default. If the home screen still shows the old icon, restart the phone.
   - **Hold BUTTONS** to put everything back: 100% opacity and every button in its place and size (the icon stays as it is).
 - **FPS:** shows the frame rate, in small white text under SAVE and LOAD while you play (not while the tray is open). **Hold FPS** to switch between 60 and 120 frames a second.
 - **CAMERA:** shows or hides the camera button. **Hold CAMERA** for its options (see *The camera*).
@@ -161,7 +167,8 @@ These have had the least testing of anything in the app.
 - **Finding games on your Wi-Fi by itself (the LAN search) doesn't work for now**: iOS only lets apps with a special Apple permission send the broadcasts it uses, and sideloaded apps don't have it. Join by address instead (the *Choose a game* screen shows yours).
 - **Game data:** only Steam copies are expected to work. The *Choose a game* screen notices Steam's 25th anniversary update data (2023) and then adds its *Uplink* chapter to LEVEL. Other editions (old CDs, non-English versions) haven't been tried.
 - **Leaving the app doesn't save your game.** Quick save first.
-- **The app's version** shows as `v1.0` and a build number, not `v0.1`: that's expected.
+- **Changing the app's icon** may not show on the home screen until you restart the phone: iOS keeps showing the old one for a while. The app tells you when that can happen.
+- **The app's version** shows as `v1.0` and a build number, not `v0.2`: that's expected.
 
 ### Requirements
 
@@ -186,7 +193,7 @@ These have had the least testing of anything in the app.
 
 **If something goes wrong:** `engine.log`, `xash-trace.txt` and `xash-trace-previous.txt`, in the app's folder in Files, say what the game was doing. Copy them out before you open the app again.
 
-**Found a bug?** Please report it here, not to the upstream Xash3D FWGS project, and say you're on **ios-v0.1** (the app shows its build number under MENU's tray, for example `build 85`), which iPhone and iOS version you have, which game, and what you were doing, with the log files above: https://github.com/sithewok13-dev/xash3d-fwgs/issues
+**Found a bug?** Please report it here, not to the upstream Xash3D FWGS project, and say you're on **ios-v0.2** (the app shows its build number under MENU's tray, for example `build 108`), which iPhone and iOS version you have, which game, and what you were doing, with the log files above: https://github.com/sithewok13-dev/xash3d-fwgs/issues
 
 **Download:** under *Assets* below: `Xash3D-iOS-unsigned.ipa`. The *iOS latest* prerelease, also on the Releases page, is rebuilt automatically after every code change, before anyone has tried it: use this release.
 
@@ -196,7 +203,7 @@ These have had the least testing of anything in the app.
 
 Unofficial build. Half-Life, Half-Life: Opposing Force, Half-Life: Blue Shift and Counter-Strike are games by Valve (Opposing Force and Blue Shift with Gearbox Software). This app is not affiliated with or endorsed by Valve or Gearbox Software. No game files are included: you need your own copies.
 
-**Xash3D FWGS** (GNU GPL v3), the engine, by Flying With Gauss and its contributors: https://github.com/FWGS/xash3d-fwgs. This app's source code, iOS changes included, is the `master` branch of https://github.com/sithewok13-dev/xash3d-fwgs (this release is the tag `ios-v0.1`: https://github.com/sithewok13-dev/xash3d-fwgs/tree/ios-v0.1). The engine also builds in libraries from its `3rdparty` folder, each under its own licence: https://github.com/sithewok13-dev/xash3d-fwgs/tree/master/3rdparty
+**Xash3D FWGS** (GNU GPL v3), the engine, by Flying With Gauss and its contributors: https://github.com/FWGS/xash3d-fwgs. This app's source code, iOS changes included, is the `master` branch of https://github.com/sithewok13-dev/xash3d-fwgs (this release is the tag `ios-v0.2`: https://github.com/sithewok13-dev/xash3d-fwgs/tree/ios-v0.2). The engine also builds in libraries from its `3rdparty` folder, each under its own licence: https://github.com/sithewok13-dev/xash3d-fwgs/tree/master/3rdparty
 
 **hlsdk-portable** (the game code of Half-Life, Opposing Force and Blue Shift, from its `master`, `opfor` and `bshift` branches), by Flying With Gauss and its contributors: https://github.com/FWGS/hlsdk-portable. It is based on Valve's Half-Life 1 SDK and is under Valve's **Half Life 1 SDK License**, which allows it to be copied, modified and given away in source and object code form, **only for free**, with the licence included: https://github.com/FWGS/hlsdk-portable/blob/master/LICENSE. The co-op and Multiplayer Modes game code comes from this project's own branches of it (`ios-coop`, `ios-ag`), under the same licence: https://github.com/sithewok13-dev/hlsdk-portable
 

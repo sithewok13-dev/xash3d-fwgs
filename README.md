@@ -30,6 +30,7 @@ AltStore here means AltStore Classic; AltStore PAL can't install it. The *iOS la
 - **Quick save and quick load** with a short hold, so a stray tap never loses your progress.
 - **Metal graphics** on iOS 18 and newer, at **60 or 120 frames a second**.
 - **Tilt aiming** with the gyro, if you like it.
+- **Your own layout:** drag every button where you like and make it smaller or bigger, and pick the app's home-screen icon: the G-Man, the Nihilanth, a scientist, a security guard or Gordon Freeman.
 - **A camera:** photos, selfies with the characters near you, bursts, and **Action Freeze**, which stops the game so you can fly a camera round the moment.
 - **A cheat** (`sithewok`): god mode, every weapon and endless ammo, a cheat menu (noclip, notarget, slow motion, low gravity), and a chapter list to jump anywhere in the game.
 - **Experimental extras:** Half-Life **co-op** for up to 4 players, **Multiplayer Modes** (deathmatch, team deathmatch, capture the flag, gun game and more, with the free Adrenaline Gamer mod's files), and **Counter-Strike 1.6** with your own Steam copy.
