@@ -28,6 +28,17 @@
       "versions": [
         {
           "version": "1.0",
+          "buildVersion": "110",
+          "marketingVersion": "ios-v0.2",
+          "date": "2026-12-20T02:36:05Z",
+          "localizedDescription": "New since ios-v0.1. It's still a beta, played on one iPhone only, so expect rough edges (see Known limitations).\n- Move and resize the buttons\n- A new app icon, and four more to pick from\n- The weapon wheel in the HUD's own look\n\nFull notes: https://github.com/sithewok13-dev/xash3d-fwgs/releases/tag/ios-v0.2",
+          "downloadURL": "https://github.com/sithewok13-dev/xash3d-fwgs/releases/download/ios-v0.2/Xash3D-iOS-unsigned.ipa",
+          "size": 16006027,
+          "sha256": "ec75645673d13a4a4c39f46e7accff619ec85375b23aecfca4e3285bb57790a5",
+          "minOSVersion": "12.0"
+        },
+        {
+          "version": "1.0",
           "buildVersion": "98",
           "marketingVersion": "ios-v0.1",
           "date": "2026-11-30T04:16:57Z",
@@ -48,10 +59,10 @@
         }
       },
       "version": "1.0",
-      "versionDate": "2026-11-30T04:16:57Z",
-      "versionDescription": "The first numbered release. It's a beta: it has been played on one iPhone only, so expect rough edges (see Known limitations).\n- Half-Life, Opposing Force, Blue Shift and Counter-Strike 1.6\n- Touch controls\n- A weapon wheel\n- SAVE and LOAD\n- Metal graphics, up to 120 FPS\n- Tilt aiming (gyro)\n- The camera\n- The cheat\n\nFull notes: https://github.com/sithewok13-dev/xash3d-fwgs/releases/tag/ios-v0.1",
-      "downloadURL": "https://github.com/sithewok13-dev/xash3d-fwgs/releases/download/ios-v0.1/Xash3D-iOS-unsigned.ipa",
-      "size": 12599595
+      "versionDate": "2026-12-20T02:36:05Z",
+      "versionDescription": "New since ios-v0.1. It's still a beta, played on one iPhone only, so expect rough edges (see Known limitations).\n- Move and resize the buttons\n- A new app icon, and four more to pick from\n- The weapon wheel in the HUD's own look\n\nFull notes: https://github.com/sithewok13-dev/xash3d-fwgs/releases/tag/ios-v0.2",
+      "downloadURL": "https://github.com/sithewok13-dev/xash3d-fwgs/releases/download/ios-v0.2/Xash3D-iOS-unsigned.ipa",
+      "size": 16006027
     }
   ],
   "news": []
