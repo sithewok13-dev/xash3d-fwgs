@@ -28,6 +28,17 @@
       "versions": [
         {
           "version": "1.0",
+          "buildVersion": "111",
+          "marketingVersion": "build 111",
+          "date": "2026-12-20T03:13:32Z",
+          "localizedDescription": "Build 111 · 2026-12-20: the newest build, rebuilt on every change.\n\nFull guide: https://github.com/sithewok13-dev/xash3d-fwgs/blob/master/Documentation/ios-release-notes.md",
+          "downloadURL": "https://github.com/sithewok13-dev/xash3d-fwgs/releases/download/ios-latest/Xash3D-iOS-unsigned.ipa",
+          "size": 16005824,
+          "sha256": "cf0cebc25e6056ad55083eab092381aa5af900b8d4ae8382fe549e1fc1ffb392",
+          "minOSVersion": "12.0"
+        },
+        {
+          "version": "1.0",
           "buildVersion": "110",
           "marketingVersion": "ios-v0.2",
           "date": "2026-12-20T02:36:05Z",
@@ -59,10 +70,10 @@
         }
       },
       "version": "1.0",
-      "versionDate": "2026-12-20T02:36:05Z",
-      "versionDescription": "New since ios-v0.1. It's still a beta, played on one iPhone only, so expect rough edges (see Known limitations).\n- Move and resize the buttons\n- A new app icon, and four more to pick from\n- The weapon wheel in the HUD's own look\n\nFull notes: https://github.com/sithewok13-dev/xash3d-fwgs/releases/tag/ios-v0.2",
-      "downloadURL": "https://github.com/sithewok13-dev/xash3d-fwgs/releases/download/ios-v0.2/Xash3D-iOS-unsigned.ipa",
-      "size": 16006027
+      "versionDate": "2026-12-20T03:13:32Z",
+      "versionDescription": "Build 111 · 2026-12-20: the newest build, rebuilt on every change.\n\nFull guide: https://github.com/sithewok13-dev/xash3d-fwgs/blob/master/Documentation/ios-release-notes.md",
+      "downloadURL": "https://github.com/sithewok13-dev/xash3d-fwgs/releases/download/ios-latest/Xash3D-iOS-unsigned.ipa",
+      "size": 16005824
     }
   ],
   "news": []
