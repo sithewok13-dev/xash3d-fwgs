@@ -193,9 +193,9 @@ These have had the least testing of anything in the app.
 
 **If something goes wrong:** `engine.log`, `xash-trace.txt` and `xash-trace-previous.txt`, in the app's folder in Files, say what the game was doing. Copy them out before you open the app again.
 
-**Found a bug?** Please report it here, not to the upstream Xash3D FWGS project, and say you're on **ios-v0.2** (the app shows its build number under MENU's tray, for example `build 108`), which iPhone and iOS version you have, which game, and what you were doing, with the log files above: https://github.com/sithewok13-dev/xash3d-fwgs/issues
+**Found a bug?** Please report it here, not to the upstream Xash3D FWGS project, and say which build you're on (the app shows its build number under MENU's tray, for example `build 108`), which iPhone and iOS version you have, which game, and what you were doing, with the log files above: https://github.com/sithewok13-dev/xash3d-fwgs/issues
 
-**Download:** under *Assets* below: `Xash3D-iOS-unsigned.ipa`. The *iOS latest* prerelease, also on the Releases page, is rebuilt automatically after every code change, before anyone has tried it: use this release.
+**Download:** under *Assets* below: `Xash3D-iOS-unsigned.ipa`. The *iOS latest* build, also on the Releases page, is rebuilt automatically after every code change, so it has the newest fixes.
 
 ---
 

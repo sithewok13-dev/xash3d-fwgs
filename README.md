@@ -20,7 +20,7 @@ You need an iPhone with iOS 12 or newer (iOS 18 or newer for the Metal graphics)
 
 Then open the app once, and copy the game folders from your Steam copy (`valve`, and `gearbox`, `bshift` or `cstrike` if you have them) into **Files › On My iPhone › Half-Life**. [Step by step](https://github.com/sithewok13-dev/xash3d-fwgs/blob/master/Documentation/ios-release-notes.md#install)
 
-AltStore here means AltStore Classic; AltStore PAL can't install it. The *iOS latest* build on the releases page is the newest test build, made after every change and not yet tried by anyone.
+AltStore here means AltStore Classic; AltStore PAL can't install it. The *iOS latest* build on the releases page is the newest build, made after every change; the source installs it too.
 
 ## Cool features
 
