@@ -7,6 +7,11 @@ jobs:
 #    - name: Cleanup
 #      run: rm -rf .* || true
   build:
+    # Added (iOS fork): upstream's desktop builds and their "continuous" release
+    # only run in upstream's repository (FWGS/xash3d-fwgs). In the iOS fork
+    # (its build is ios-trilogy.yml) the Windows, flatpak and psvita builds
+    # failed on every push.
+    if: github.repository == 'FWGS/xash3d-fwgs'
     runs-on: ${{ matrix.os }}
     continue-on-error: true
     strategy:
@@ -91,6 +96,8 @@ jobs:
         name: artifact-${{ matrix.targetos }}-${{ matrix.targetarch }}
         path: artifacts/*
   flatpak:
+    # Added (iOS fork): as build above
+    if: github.repository == 'FWGS/xash3d-fwgs'
     runs-on: ubuntu-latest
     continue-on-error: true
     strategy:
@@ -114,7 +121,8 @@ jobs:
     name: "Upload releases"
     runs-on: ubuntu-latest
     needs: [build, flatpak]
-    if: ${{ github.event_name == 'push' }}
+    # Added (iOS fork): as build above
+    if: ${{ github.repository == 'FWGS/xash3d-fwgs' && github.event_name == 'push' }}
     steps:
     - name: Checkout
       uses: actions/checkout@v6

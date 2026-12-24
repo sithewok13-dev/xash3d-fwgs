@@ -117,7 +117,8 @@ the fork's (sithewok13-dev/hlsdk-portable) `ios-ag` (ag) and `ios-coop` (hlcoop 
 valve) and cs16-client with ReGameDLL_CS (cstrike). It writes
 `artifacts/Xash3D-iOS-unsigned.ipa`. Pushes to `master` publish it as the `ios-latest`
 prerelease for Sithewok-apps/ios-pipeline to sign; other branches keep it as a run
-artifact.
+artifact. Upstream's desktop workflow (`.github/workflows/c-cpp.yml`) only runs in
+FWGS/xash3d-fwgs: its jobs are skipped in this fork.
 
 Graphics: the `gles3compat` renderer on OpenGL ES 3.0 through ANGLE's Metal backend
 (`engine/platform/ios/ios_angle.c`: an EGL surface on SDL's Metal view), not Apple's
