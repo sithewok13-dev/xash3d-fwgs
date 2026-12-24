@@ -165,9 +165,9 @@ Info.plist, size, SHA-256, date, download link, a summary of the notes' list) an
 it to master; a push by `GITHUB_TOKEN` starts no workflow run. Master builds add
 themselves (`ios-latest`) the same way. A failed clone or push is tried again from the
 newest master, 6 times over about 3 minutes; a give-up is an error annotation and a line
-in the run's summary (the run stays green). After a failed `ios-latest` update the
+in the run's summary (the step shows as failed; the run stays green). After a failed `ios-latest` update the
 source has the previous build's size and SHA-256, so installs from it fail their checksum
-check until the next master build, or until it's added by hand. Until the first numbered
+check until the next master build (or a manual run of the iOS workflow on master). Until the first numbered
 release, the source lists the `ios-latest` build 85 by hand; that entry stops matching
 once `ios-latest` is rebuilt, and the first release run drops it.
 

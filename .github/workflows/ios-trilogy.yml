@@ -306,7 +306,7 @@ jobs:
     # last build's and installs from it fail their checksum check: a failed
     # clone or push is tried again, from a fresh clone of the newest master,
     # up to 6 times over about 3 minutes, and a give-up is an error
-    # annotation and a line in the run's summary (the step shows failed).
+    # annotation and a line in the run's summary (the step shows as failed; the run stays green).
     # continue-on-error: the release itself is already out.
     - name: Add this build to the AltStore / SideStore source
       if: github.ref == 'refs/heads/master' && env.RELEASE_TAG == ''
@@ -316,7 +316,7 @@ jobs:
         SOURCE_BRANCH: master
       run: |
         set -euo pipefail
-        MSG="The AltStore / SideStore source was not updated for ${BUILD_STAMP}: it still has the last build's size and SHA-256, so installs from the source fail their checksum check until it is. Run master again, or add it by hand (python3 scripts/ios/update_altstore_source.py --tag ios-latest)."
+        MSG="The AltStore / SideStore source was not updated for ${BUILD_STAMP}: it still has the last build's size and SHA-256, so installs from the source fail their checksum check until it is. Run the iOS workflow on master again (Actions > Run workflow)."
         trap 'echo "::error::$MSG"; echo "**$MSG**" >> "$GITHUB_STEP_SUMMARY"' ERR
         SRC="$RUNNER_TEMP/altstore-source"
         DESC=$(printf '%s: the newest build, rebuilt on every change.\n\nFull guide: https://github.com/%s/blob/%s/%s' "$BUILD_STAMP" "$GITHUB_REPOSITORY" "$SOURCE_BRANCH" "$RELEASE_NOTES")
@@ -401,7 +401,7 @@ jobs:
         SOURCE_BRANCH: master
       run: |
         set -euo pipefail
-        MSG="The AltStore / SideStore source was not updated for ${RELEASE_TAG}. The release itself is published; add it to scripts/ios/altstore-source.json by hand (python3 scripts/ios/update_altstore_source.py)."
+        MSG="The AltStore / SideStore source was not updated for ${RELEASE_TAG}. The release itself is published; add it to scripts/ios/altstore-source.json by hand (python3 scripts/ios/update_altstore_source.py --source scripts/ios/altstore-source.json --tag ${RELEASE_TAG} --notes Documentation/ios-release-notes.md --ipa <the release's IPA>)."
         trap 'echo "::error::$MSG"; echo "**$MSG**" >> "$GITHUB_STEP_SUMMARY"' ERR
         SRC="$RUNNER_TEMP/altstore-source"
         DONE=
