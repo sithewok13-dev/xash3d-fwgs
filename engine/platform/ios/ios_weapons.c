@@ -31,6 +31,7 @@ GNU General Public License for more details.
 typedef struct
 {
 	char name[32];
+	char display[32];     // the wheel's name for it (IOS_WeaponList)
 	int ammo1, ammo2;     // ammo type index, -1 for none
 	int max1;
 	int slot, pos;
@@ -103,6 +104,8 @@ void IOS_WeaponsUserMsg( const char *name, int size, const void *data )
 			return;
 
 		Q_strncpy( w.name, wname, sizeof( w.name ));
+		// (named at once: the wheel may be open and showing it)
+		Q_strncpy( w.display, IOS_WeaponDisplayName( w.name ), sizeof( w.display ));
 		w.clip = -1;
 		w.known = true;
 
@@ -181,13 +184,16 @@ int IOS_WeaponList( ios_wheel_item_t *out, int max )
 		{
 			for( id = 1; id < MAX_IOS_WEAPONS && n < max; id++ )
 			{
-				const ios_weapon_t *w = &weapons[id];
+				ios_weapon_t *w = &weapons[id];
 
 				if( !IOS_WeaponOwned( id ) || w->slot != slot || w->pos != pos )
 					continue;
 
+				// (a copy of its own: a name made from the classname, as for
+				// Counter-Strike's, is in one buffer shared by every weapon)
+				Q_strncpy( w->display, IOS_WeaponDisplayName( w->name ), sizeof( w->display ));
 				out[n].id = id;
-				out[n].name = IOS_WeaponDisplayName( w->name );
+				out[n].name = w->display;
 				out[n].clip = id == current_id ? w->clip : -1;
 				out[n].reserve = IOS_WeaponReserve( w );
 				out[n].has_ammo = IOS_WeaponHasAmmo( w );
