@@ -28,13 +28,13 @@
       "versions": [
         {
           "version": "1.0",
-          "buildVersion": "114",
-          "marketingVersion": "build 114",
-          "date": "2026-12-25T19:59:10Z",
-          "localizedDescription": "Build 114 · 2026-12-25: the newest build, rebuilt on every change.\n\nFull guide: https://github.com/sithewok13-dev/xash3d-fwgs/blob/master/Documentation/ios-release-notes.md",
+          "buildVersion": "115",
+          "marketingVersion": "build 115",
+          "date": "2026-12-25T20:53:44Z",
+          "localizedDescription": "Build 115 · 2026-12-25: the newest build, rebuilt on every change.\n\nFull guide: https://github.com/sithewok13-dev/xash3d-fwgs/blob/master/Documentation/ios-release-notes.md",
           "downloadURL": "https://github.com/sithewok13-dev/xash3d-fwgs/releases/download/ios-latest/Xash3D-iOS-unsigned.ipa",
-          "size": 16006330,
-          "sha256": "13e2a66106f8961603ffcd2eca039d0a77cfca16cc442e5066d82d668834999c",
+          "size": 16007115,
+          "sha256": "fd1ddd9ff2cb605589cce7deab678859dedcb4e28b7b307a69ba0498ae5afe6a",
           "minOSVersion": "12.0"
         },
         {
@@ -70,10 +70,10 @@
         }
       },
       "version": "1.0",
-      "versionDate": "2026-12-25T19:59:10Z",
-      "versionDescription": "Build 114 · 2026-12-25: the newest build, rebuilt on every change.\n\nFull guide: https://github.com/sithewok13-dev/xash3d-fwgs/blob/master/Documentation/ios-release-notes.md",
+      "versionDate": "2026-12-25T20:53:44Z",
+      "versionDescription": "Build 115 · 2026-12-25: the newest build, rebuilt on every change.\n\nFull guide: https://github.com/sithewok13-dev/xash3d-fwgs/blob/master/Documentation/ios-release-notes.md",
       "downloadURL": "https://github.com/sithewok13-dev/xash3d-fwgs/releases/download/ios-latest/Xash3D-iOS-unsigned.ipa",
-      "size": 16006330
+      "size": 16007115
     }
   ],
   "news": []
