@@ -74,6 +74,7 @@ void IOS_PhotoCalcRefdef( struct ref_params_s *rp );
 int IOS_PhotoThirdPerson( void );
 int IOS_PhotoHideHUD( void );
 void IOS_PhotoPostRender( void );
+qboolean IOS_WaitRunLoop( double seconds ); // the main thread's waits (ios_runloop.c)
 #endif // TARGET_OS_IOS
 
 // iOS: OpenGL ES 3.0 on Metal through ANGLE (ios_angle.c), used by vid_sdl2.c;

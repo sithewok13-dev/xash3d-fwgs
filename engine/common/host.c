@@ -571,6 +571,18 @@ static qboolean Host_Autosleep( double dt, double scale )
 	else
 		targetframetime = ( 1.0 / fps );
 
+#if XASH_IOS
+	// iOS: the wait for the next frame runs the main run loop until it's
+	// time (ios_runloop.c); asleep here, UIKit held touches back for
+	// seconds and let them through in a burst. The frame still starts
+	// when dt reaches the target, as below.
+	if( dt < targetframetime * scale && scale > 0.0 )
+	{
+		if( IOS_WaitRunLoop(( targetframetime * scale - dt ) / scale ))
+			return false;
+	}
+#endif
+
 	int sleep = Host_CalcSleep();
 	if( sleep <= 0 ) // no sleeps between frames, much simpler code
 	{
