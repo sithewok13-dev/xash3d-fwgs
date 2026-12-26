@@ -136,6 +136,13 @@ void IOS_WeaponsUserMsg( const char *name, int size, const void *data )
 	{
 		flash_battery = ReadByte( &p, end );
 	}
+	else if( !Q_strcmp( name, "ResetHUD" ))
+	{
+		// each spawn and each save loaded: the HUD forgets its ammo and the
+		// server sends only the kinds the player has some of, so a kind
+		// now at none would keep its old count here
+		memset( ammo, 0, sizeof( ammo ));
+	}
 	else if( !Q_strcmp( name, "AmmoX" ))
 	{
 		int index = ReadByte( &p, end );
