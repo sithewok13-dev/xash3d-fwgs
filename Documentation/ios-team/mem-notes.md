@@ -51,10 +51,12 @@ not visible here. Anything marked "by reading" was not run.
   0 ASan/UBSan errors, exit 0; pools, pool count, textures, models,
   sounds, edicts flat lap 2 -> 19; live heap flat (+/-0.13 MB).
 - RSS under ASan +1.5-3 MB/lap with live heap flat: quarantine + Mesa.
-- plain valve 25 laps: RSS ~308-312 MB flat (see tour-valve-plain).
+- plain valve 25 laps: RSS 305-312 MB, no trend lap 2 -> 25; pools +0.16 MB
+  once (filesystem dir cache), edicts +4 once at lap 6, then flat.
 - LSan at exit 2 vs 20 laps: 1.48 vs 1.49 MB, all one-off except fix 8.
 - Long session (plain, c2a2, timescale 4, god, firing and turning, 75
-  min): RSS 248 -> 293 MB in the first 14 min, then flat (293-295 MB);
+  min): RSS 248 -> 293 MB in the first 14 min, then 293-300, ending 295 MB at
+  minute 74; C heap oscillates 165-200 MB with no trend;
   the ASan profile puts the warm-up inside llvmpipe (draws from
   GL2_FlushPrims), stops growing after ~15 min. Decal meshes grow toward
   their cap (MAX_RENDER_DECALS 4096, ~136 B each).
