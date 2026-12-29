@@ -1017,6 +1017,10 @@ static qboolean GL_UploadTexture( gl_texture_t *tex, rgbdata_t *pic )
 	glState.currentTexturesIndex[glState.activeTMU] = tex - gl_textures;
 	pglBindTexture( tex->target, tex->texnum );
 
+	// a texture uploaded again (lightmaps, remapped skins...) replaces its
+	// storage: count it once, or texturelist's total grows with every upload
+	tex->size = 0;
+
 	for( uint i = 0; i < numSides; i++ )
 	{
 		// track the buffer bounds
