@@ -56,6 +56,21 @@ static int	gDecalCount;
 
 void R_ClearDecals( void )
 {
+	// the decals' meshes live in r_temppool, which is kept between levels:
+	// free them, or every level change and every load leaks them all
+	// (their surfaces belong to the old world, so don't unlink)
+	for( int i = 0; i < MAX_RENDER_DECALS; i++ )
+	{
+		glpoly2_t *p = gDecalPool[i].polys;
+
+		while( p )
+		{
+			glpoly2_t *next = p->next;
+			Mem_Free( p );
+			p = next;
+		}
+	}
+
 	memset( gDecalPool, 0, sizeof( gDecalPool ));
 	gDecalCount = 0;
 }

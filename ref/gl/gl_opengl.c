@@ -1389,6 +1389,7 @@ void R_Shutdown( void )
 	GL2_ShimShutdown();
 #endif
 
+	R_ClearDecals(); // their meshes are in r_temppool: none left dangling
 	Mem_FreePool( &r_temppool );
 
 #if XASH_GL4ES
