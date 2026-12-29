@@ -29,8 +29,11 @@ patch_hlsdk_vgui() {
 	# (freevgui is a submodule: a checkout of the game tree doesn't reset it)
 	grep -q '~Bitmap();' "$fh" || perl -0pi -e 's/(\nclass CLASSEXPORT Bitmap : public Image\n\{\npublic:\n\tBitmap\(\);\n)/$1\t~Bitmap(); \/\/ iOS port: free the pixels (scripts\/ios\/patch_hlsdk.sh)\n/' "$fh"
 	grep -q 'Bitmap::~Bitmap()' "$c" || perl -0pi -e 's/(\nvoid Bitmap::paint\( Panel \*p \)\n)/\n\/\/ iOS port (scripts\/ios\/patch_hlsdk.sh)\nBitmap::~Bitmap()\n{\n\tdelete[] rgbaData;\n}\n$1/' "$c"
+	# VGui_Startup (each VidInit) gave the root panel a new layout, leaking
+	# the old one (LeakSanitizer: one per load): make it once
+	perl -0pi -e 's/\troot->setLayout\( new BorderLayout\( 0 \) \);/\tstatic BorderLayout *ios_layout; \/\/ iOS port: once, not once per VidInit\n\tif( !ios_layout )\n\t\tios_layout = new BorderLayout( 0 );\n\troot->setLayout( ios_layout );/' "$1/cl_dll/vgui_int.cpp"
 	perl -0pi -e 's/\tdelete m_pSpeakerLabelIcon;/\tdelete (vgui::BitmapTGA *)m_pSpeakerLabelIcon; \/\/ iOS port: made as a BitmapTGA/' "$v"
-	if ! grep -q '~Bitmap();' "$h" || ! grep -q '~Bitmap();' "$fh" || ! grep -q 'Bitmap::~Bitmap()' "$c" || ! grep -q 'delete (vgui::BitmapTGA \*)m_pSpeakerLabelIcon' "$v"; then
+	if ! grep -q '~Bitmap();' "$h" || ! grep -q '~Bitmap();' "$fh" || ! grep -q 'Bitmap::~Bitmap()' "$c" || ! grep -q 'delete (vgui::BitmapTGA \*)m_pSpeakerLabelIcon' "$v" || ! grep -q 'ios_layout = new' "$1/cl_dll/vgui_int.cpp"; then
 		echo "vgui bitmap patch didn't apply to $1"
 		return 1
 	fi
