@@ -83,14 +83,31 @@ void IOS_SwitchDialog( void )
 char *IOS_GetUDID( void )
 {
 	static char udid[256];
-	NSString *id = [[[UIDevice currentDevice]identifierForVendor] UUIDString];
-	strncpy( udid, [id UTF8String], 255 );
+
+	@autoreleasepool
+	{
+		// identifierForVendor can be nil (before the first unlock after a reboot)
+		const char *s = [[[[UIDevice currentDevice]identifierForVendor] UUIDString] UTF8String];
+		strncpy( udid, s ? s : "", 255 );
+	}
 	return udid;
 }
 
 void IOS_Log( const char *text )
 {
-	NSLog(@"Xash: %@", [NSString stringWithUTF8String:text]);
+	// every console line comes here from the engine thread, outside any
+	// pool that drains (SDL runs the engine from a run-loop callback that
+	// never returns): without a pool of its own, each line's autoreleased
+	// strings would pile up for the whole session. Text that isn't UTF-8
+	// (CP1252 names) would be nil: log the bytes instead.
+	@autoreleasepool
+	{
+		NSString *s = [NSString stringWithUTF8String:text];
+		if( s )
+			NSLog( @"Xash: %@", s );
+		else
+			NSLog( @"Xash: %s", text );
+	}
 }
 
 int IOS_GetArgs( char ***out )
