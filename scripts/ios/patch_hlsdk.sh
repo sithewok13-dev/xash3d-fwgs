@@ -24,12 +24,13 @@ patch_hlsdk_ammo() {
 # class layout stays) and delete the speaker icon as the type it was made as
 # (it is held as a vgui::Image *, whose destructor is not virtual).
 patch_hlsdk_vgui() {
-	local h="$1/utils/vgui/include/VGUI_Bitmap.h" c="$1/freevgui/image.cpp" v="$1/cl_dll/voice_status.cpp"
+	local h="$1/utils/vgui/include/VGUI_Bitmap.h" fh="$1/freevgui/image.h" c="$1/freevgui/image.cpp" v="$1/cl_dll/voice_status.cpp"
 	perl -0pi -e 's/(\n\tBitmap\(\);\n)/$1\t~Bitmap(); \/\/ iOS port: free the pixels (scripts\/ios\/patch_hlsdk.sh)\n/' "$h"
 	# (freevgui is a submodule: a checkout of the game tree doesn't reset it)
+	grep -q '~Bitmap();' "$fh" || perl -0pi -e 's/(\nclass CLASSEXPORT Bitmap : public Image\n\{\npublic:\n\tBitmap\(\);\n)/$1\t~Bitmap(); \/\/ iOS port: free the pixels (scripts\/ios\/patch_hlsdk.sh)\n/' "$fh"
 	grep -q 'Bitmap::~Bitmap()' "$c" || perl -0pi -e 's/(\nvoid Bitmap::paint\( Panel \*p \)\n)/\n\/\/ iOS port (scripts\/ios\/patch_hlsdk.sh)\nBitmap::~Bitmap()\n{\n\tdelete[] rgbaData;\n}\n$1/' "$c"
 	perl -0pi -e 's/\tdelete m_pSpeakerLabelIcon;/\tdelete (vgui::BitmapTGA *)m_pSpeakerLabelIcon; \/\/ iOS port: made as a BitmapTGA/' "$v"
-	if ! grep -q '~Bitmap();' "$h" || ! grep -q 'Bitmap::~Bitmap()' "$c" || ! grep -q 'delete (vgui::BitmapTGA \*)m_pSpeakerLabelIcon' "$v"; then
+	if ! grep -q '~Bitmap();' "$h" || ! grep -q '~Bitmap();' "$fh" || ! grep -q 'Bitmap::~Bitmap()' "$c" || ! grep -q 'delete (vgui::BitmapTGA \*)m_pSpeakerLabelIcon' "$v"; then
 		echo "vgui bitmap patch didn't apply to $1"
 		return 1
 	fi
