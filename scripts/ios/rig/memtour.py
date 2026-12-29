@@ -180,6 +180,12 @@ def main():
         rig.sample(lap, "-", "lapend", sites=a.sites)
         if a.profile:
             rig.profile("lap%02d" % lap)
+    # the libraries' addresses, to symbolize LeakSanitizer's report when the
+    # game libraries are already unloaded at exit (see lsansplit.py)
+    try:
+        open(os.path.join(a.out, "maps.txt"), "w").write(open("/proc/%d/maps" % rig.p.pid).read())
+    except OSError:
+        pass
     rc = rig.quit()
     rig.event("exit code %s" % rc)
 
