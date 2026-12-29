@@ -41,6 +41,24 @@ not visible here. Anything marked "by reading" was not run.
 7. cd9b02c by reading: IOS_Log autoreleased strings per console line with
    no draining pool; nil identifierForVendor crash.
 
+8. VGui_Startup leaked a BorderLayout per VidInit (LSan: the only leak
+   growing with laps, 51 objects in 2 laps, 501 in 20). Patched: gone
+   (2-lap LSan 8436 -> 8386 objects).
+
+## Tours (asan, all fixes; 20 laps x 8 changelevel2, save/load and
+## quicksave/quickload at each map, kill+reload once a lap)
+- valve c1a1..c1a1c, gearbox of1a1..of1a4b, bshift ba_security1..ba_canal1:
+  0 ASan/UBSan errors, exit 0; pools, pool count, textures, models,
+  sounds, edicts flat lap 2 -> 19; live heap flat (+/-0.13 MB).
+- RSS under ASan +1.5-3 MB/lap with live heap flat: quarantine + Mesa.
+- plain valve 25 laps: RSS ~308-312 MB flat (see tour-valve-plain).
+- LSan at exit 2 vs 20 laps: 1.48 vs 1.49 MB, all one-off except fix 8.
+- Long session (plain, c2a2, timescale 4, god, firing and turning, 75
+  min): RSS 248 -> 293 MB in the first 14 min, then flat (293-295 MB);
+  the ASan profile puts the warm-up inside llvmpipe (draws from
+  GL2_FlushPrims), stops growing after ~15 min. Decal meshes grow toward
+  their cap (MAX_RENDER_DECALS 4096, ~136 B each).
+
 ## Open (by reading, iOS only, not fixed)
 - launcher_menu.m: picker views/ivars never released (per picker shown,
   per GAMES tray cancel).

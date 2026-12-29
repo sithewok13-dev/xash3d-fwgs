@@ -22,6 +22,7 @@ def main():
     ap.add_argument("--minutes", type=float, default=60, help="wall-clock minutes")
     ap.add_argument("--every", type=float, default=60)
     ap.add_argument("--timescale", default="4")
+    ap.add_argument("--profile", type=int, default=0, help="ASan heap profile every N samples (asan build)")
     a = ap.parse_args()
 
     r = MemRig(a.root, a.out, a.game)
@@ -29,6 +30,7 @@ def main():
     r.sample(0, "-", "menu")
     r.go("map " + a.map)
     r.send("god"); r.send("impulse 101"); r.send("sys_timescale " + a.timescale)
+    r.pump(2); r.send("weapon_9mmAR")
     r.send("cl_yawspeed 60"); r.send("+left"); r.send("+attack")
     r.pump(10)
     end = time.time() + a.minutes * 60
@@ -37,9 +39,12 @@ def main():
         n += 1
         r.pump(a.every)
         r.send("impulse 101")  # ammo, and new weapons now and then
-        r.send("slot%d" % (1 + n % 4))
+        # pick a gun by name (slotN only opens the HUD menu); keep firing
+        r.send(("weapon_9mmAR", "weapon_shotgun", "weapon_9mmhandgun", "weapon_357")[n % 4])
         r.send("+attack")
         r.sample(n, a.map, "min", sites=(n % 10 == 0))
+        if a.profile and n % a.profile == 0:
+            r.profile("min%03d" % n)
     r.send("-attack"); r.send("-left")
     rc = r.quit()
     r.event("exit code %s" % rc)
