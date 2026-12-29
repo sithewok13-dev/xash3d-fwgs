@@ -1693,6 +1693,7 @@ static qboolean SaveGameSlot( const char *pSaveName, const char *pSaveComment )
 {
 	char		hlPath[MAX_QPATH];
 	char		name[MAX_QPATH];
+	char		tmpname[MAX_QPATH + 4];
 	char		*pTokenData;
 	SAVERESTOREDATA	*pSaveData;
 	GAME_HEADER	gameHeader;
@@ -1722,16 +1723,15 @@ static qboolean SaveGameSlot( const char *pSaveName, const char *pSaveComment )
 	Q_snprintf( name, sizeof( name ), DEFAULT_SAVE_DIRECTORY "%s.sav", pSaveName );
 	COM_FixSlashes( name );
 
-	// output to disk
-	if( !Q_stricmp( pSaveName, "quick" ))
-		AgeSaveList( pSaveName, GI->quicksave_aged_count );
-	else if( !Q_stricmp( pSaveName, "autosave" ))
-		AgeSaveList( pSaveName, GI->autosave_aged_count );
+	// write a temporary file and rename it over the save once complete: a
+	// process killed mid-write (iOS kills apps in the background) must leave
+	// the old save whole. The aged copies are made only then, too.
+	Q_snprintf( tmpname, sizeof( tmpname ), "%s.tmp", name );
 
 	// output to disk
-	if(( pFile = FS_Open( name, "wb", true )) == NULL )
+	if(( pFile = FS_Open( tmpname, "wb", true )) == NULL )
 	{
-		Con_Printf( S_ERROR "%s: can't open %s for write\n", __func__, name );
+		Con_Printf( S_ERROR "%s: can't open %s for write\n", __func__, tmpname );
 		SaveFinish( pSaveData );
 		return false;
 	}
@@ -1756,6 +1756,22 @@ static qboolean SaveGameSlot( const char *pSaveName, const char *pSaveComment )
 	DirectoryCopy( hlPath, pFile );
 	SaveFinish( pSaveData );
 	FS_Close( pFile );
+
+	if( !Q_stricmp( pSaveName, "quick" ))
+		AgeSaveList( pSaveName, GI->quicksave_aged_count );
+	else if( !Q_stricmp( pSaveName, "autosave" ))
+		AgeSaveList( pSaveName, GI->autosave_aged_count );
+
+	// rename() replaces the old file in one step where the OS allows it
+	if( !FS_Rename( tmpname, name ))
+	{
+		FS_Delete( name );
+		if( !FS_Rename( tmpname, name ))
+		{
+			Con_Printf( S_ERROR "%s: can't rename %s to %s\n", __func__, tmpname, name );
+			return false;
+		}
+	}
 
 	return true;
 }
