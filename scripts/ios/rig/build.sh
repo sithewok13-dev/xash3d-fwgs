@@ -50,7 +50,7 @@ T=asan; [ "$KIND" = plain ] && T=fast
 for pair in master:valve opfor:gearbox bshift:bshift; do
 	br=${pair%%:*}; dir=${pair##*:}; hs="$B/hlsdk-$br"
 	[ -d "$hs" ] || git clone -q --depth 1 --recursive --shallow-submodules -b "$br" https://github.com/FWGS/hlsdk-portable "$hs"
-	git -C "$hs" checkout -q -- . ; patch_hlsdk_ammo "$hs"
+	git -C "$hs" checkout -q -- . ; patch_hlsdk_ammo "$hs"; patch_hlsdk_vgui "$hs"
 	( cd "$hs" && ./waf configure -8 -T "$T" -o build >/dev/null && ./waf build -o build -j"$(nproc)" >"$hs.log" 2>&1 ) || { tail -n 30 "$hs.log"; exit 1; }
 	mkdir -p "$W/$dir/dlls" "$W/$dir/cl_dlls"
 	cp "$hs"/build/dlls/*_amd64.so "$W/$dir/dlls/"; cp "$hs"/build/cl_dll/client_amd64.so "$W/$dir/cl_dlls/"

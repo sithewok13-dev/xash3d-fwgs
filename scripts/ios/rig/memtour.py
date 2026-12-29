@@ -71,7 +71,7 @@ class MemRig(Rig):
         for cmd, pats in (("texturelist", (("tex", r"(\d+) total textures"), ("texbytes", r"([\d.]+ \w+) total memory used"))),
                           ("modellist", (("models", r"(\d+) total models"),)),
                           ("soundlist", (("sounds", r"(\d+) total sounds"), ("sndbytes", r"([\d.]+ \w+) total memory"))),
-                          ("edict_usage", (("edicts", r"(\d+) edicts? used|used\D*(\d+)"),))):
+                          ("edict_usage", (("edicts", r"(\d+) edicts is used"),))):
             out = self.output_since(cmd)
             for key, pat in pats:
                 v = "-"
@@ -106,6 +106,21 @@ class MemRig(Rig):
         for fh in (self.mem, self.pools, self.heap, self.sitef):
             fh.flush()
 
+    def profile(self, name):
+        """ASan's live heap by allocation stack (asan build only). ASan
+        prints it to its log (ASAN_OPTIONS log_path): copy the newest one."""
+        self.output_since("rig_mem profile", 600)
+        p = os.path.join(self.out, "asan.%d" % self.p.pid)
+        try:
+            txt = open(p, errors="replace").read()
+        except OSError:
+            return
+        i = txt.rfind("Live Heap Allocations")
+        if i >= 0:
+            j = txt.find("=====", i)
+            with open(os.path.join(self.out, "profile-%s.txt" % name), "w") as f:
+                f.write(txt[i:j if j > 0 else len(txt)])
+
     def go(self, cmd, timeout=300):
         self.send(cmd)
         ok = self.wait_mark(timeout)
@@ -124,6 +139,7 @@ def main():
     ap.add_argument("--dwell", type=float, default=3)
     ap.add_argument("--sites", action="store_true", help="dump allocation sites at each lap end")
     ap.add_argument("--nodeath", action="store_true")
+    ap.add_argument("--profile", action="store_true", help="ASan heap profile at each lap end (asan build)")
     ap.add_argument("--cmd", action="append", default=[])
     a = ap.parse_args()
     maps = a.maps.split(",")
@@ -162,6 +178,8 @@ def main():
                 rig.go("load quick"); rig.pump(1)
             rig.sample(lap, m, pt + "saved")
         rig.sample(lap, "-", "lapend", sites=a.sites)
+        if a.profile:
+            rig.profile("lap%02d" % lap)
     rc = rig.quit()
     rig.event("exit code %s" % rc)
 

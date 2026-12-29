@@ -11,10 +11,10 @@ index ff5fb33..36347cc 100644
  #if !XASH_DEDICATED
  	Cmd_AddRestrictedCommand( "host_writeconfig", Host_WriteConfig, "save current configuration" );
 diff --git a/engine/common/zone.c b/engine/common/zone.c
-index a0d9c23..1aee564 100644
+index a0d9c23..6fd4903 100644
 --- a/engine/common/zone.c
 +++ b/engine/common/zone.c
-@@ -724,3 +724,76 @@ void Memory_Init( void )
+@@ -724,3 +724,90 @@ void Memory_Init( void )
  	poolchain = NULL;
  	poolcount = 0;
  }
@@ -31,9 +31,23 @@ index a0d9c23..1aee564 100644
 +*/
 +#include <malloc.h>
 +size_t __sanitizer_get_current_allocated_bytes( void ) __attribute__(( weak ));
++void __sanitizer_print_memory_profile( size_t top_percent, size_t max_contexts ) __attribute__(( weak ));
 +static void Rig_Mem_f( void )
 +{
 +	qboolean sites = Cmd_Argc() > 1 && !Q_strcmp( Cmd_Argv( 1 ), "sites" );
++
++	// "rig_mem profile": ASan's live heap by allocation stack, to stderr
++	if( Cmd_Argc() > 1 && !Q_strcmp( Cmd_Argv( 1 ), "profile" ))
++	{
++		if( __sanitizer_print_memory_profile )
++		{
++			fprintf( stderr, "RIGPROFILE begin\n" );
++			__sanitizer_print_memory_profile( 100, 400 );
++			fprintf( stderr, "RIGPROFILE end\n" );
++			fflush( stderr );
++		}
++		return;
++	}
 +	size_t heap, npools = 0, total = 0;
 +	struct mallinfo2 mi = mallinfo2();
 +
