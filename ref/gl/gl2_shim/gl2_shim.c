@@ -963,7 +963,11 @@ static void GL2_FlushPrims( void )
 			 * or just put 0-4 offset when it's availiable
 			 * */
 			pglBindBufferARB( GL_ELEMENT_ARRAY_BUFFER_ARB, gl2wrap.triquads_ibo[0] );
-			pglDrawRangeElementsBaseVertex( GL_TRIANGLES, startindex, startindex + count,
+			// start and end are the range of the indices as stored, before
+			// basevertex is added: the IBO holds (startindex & ~3) onwards.
+			// Passing startindex itself put the lowest index below start,
+			// which llvmpipe turns into a wild read (iOS rig, ASan build)
+			pglDrawRangeElementsBaseVertex( GL_TRIANGLES, startindex & ~3, ( startindex & ~3 ) + count - 1,
 				Q_min( count / 4 * 6, TRIQUADS_SIZE * 6 - startindex ), GL_UNSIGNED_SHORT,
 				(void *)(size_t)( startindex / 4 * 6 * 2 ), startindex % 4 );
 			pglBindBufferARB( GL_ELEMENT_ARRAY_BUFFER_ARB, 0 );
@@ -971,7 +975,7 @@ static void GL2_FlushPrims( void )
 		else if( rpglDrawRangeElements )
 		{
 			pglBindBufferARB( GL_ELEMENT_ARRAY_BUFFER_ARB, gl2wrap.triquads_ibo[startindex % 4] );
-			rpglDrawRangeElements( GL_TRIANGLES, startindex, startindex + count,
+			rpglDrawRangeElements( GL_TRIANGLES, startindex, startindex + count - 1, // end is inclusive
 				Q_min( count / 4 * 6, TRIQUADS_SIZE * 6 - startindex ), GL_UNSIGNED_SHORT,
 				(void *)(size_t)( startindex / 4 * 6 * 2 ));
 			pglBindBufferARB( GL_ELEMENT_ARRAY_BUFFER_ARB, 0 );
