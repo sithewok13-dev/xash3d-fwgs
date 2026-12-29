@@ -42,7 +42,7 @@ index a0d9c23..6fd4903 100644
 +		if( __sanitizer_print_memory_profile )
 +		{
 +			fprintf( stderr, "RIGPROFILE begin\n" );
-+			__sanitizer_print_memory_profile( 100, 400 );
++			__sanitizer_print_memory_profile( 100, 3000 );
 +			fprintf( stderr, "RIGPROFILE end\n" );
 +			fflush( stderr );
 +		}

@@ -67,16 +67,20 @@ def main():
     res.append("killed mid-write: exit %s; save now %d bytes, %s" % (rc, asize, "UNCHANGED" if after == good else "CHANGED"))
 
     # 3: the save still loads; a broken and a missing save don't poison the next load
-    shutil.copy(os.path.join(save, "rigsafe.sav"), os.path.join(save, "rigbad.sav"))
-    with open(os.path.join(save, "rigbad.sav"), "r+b") as f:
-        f.truncate(size // 3)
+    for name, cut in (("rigbad", size // 3), ("rigbad2", 3000), ("rigbad3", 100), ("rigbad4", 0)):
+        shutil.copy(os.path.join(save, "rigsafe.sav"), os.path.join(save, name + ".sav"))
+        with open(os.path.join(save, name + ".sav"), "r+b") as f:
+            f.truncate(cut)
     r = Rig(a.root, a.out, a.game, log_name="console-3.log")
     r.pump(8); r.wait_mark(180)
     ok, bad = loaded_ok(r, "rigsafe", a.map)
     res.append("old save loads after the kill: %s %s" % (ok, bad[:3]))
     r.send("map " + a.map2); r.wait_mark(300); r.pump(2)
-    for name in ("rigbad", "rignothere", "rigbad"):
-        out = r.output_since("load " + name, 300); r.pump(2)
+    for name in ("rigbad", "rignothere", "rigbad2", "rigbad3", "rigbad4", "rigbad"):
+        out = r.output_since("load " + name, 120); r.pump(2)
+        if r.p.poll() is not None or not r.wait_mark(30):
+            res.append("load %s: HUNG or exited" % name)
+            break
         res.append("load %s: %s" % (name, [s[-90:] for s in out if "rror" in s or "orrupt" in s or "not" in s][:3]))
         ok, bad = loaded_ok(r, "rigsafe", a.map)
         res.append("  then the good save: %s %s" % (ok, bad[:3]))
