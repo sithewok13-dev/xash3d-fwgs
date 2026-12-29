@@ -1,0 +1,93 @@
+diff --git a/engine/common/host.c b/engine/common/host.c
+index ff5fb33..36347cc 100644
+--- a/engine/common/host.c
++++ b/engine/common/host.c
+@@ -1161,6 +1161,7 @@ static void Host_InitCommon( int argc, char **argv, const char *progname, qboole
+ 	host.bugcomp = Host_CheckBugcomp();
+ 
+ 	Cmd_AddCommand( "memlist", Mem_Stats_f, "prints memory pool information" );
++	{ void Rig_Mem_Init( void ); Rig_Mem_Init(); } // rig only
+ 
+ #if !XASH_DEDICATED
+ 	Cmd_AddRestrictedCommand( "host_writeconfig", Host_WriteConfig, "save current configuration" );
+diff --git a/engine/common/zone.c b/engine/common/zone.c
+index a0d9c23..1aee564 100644
+--- a/engine/common/zone.c
++++ b/engine/common/zone.c
+@@ -724,3 +724,76 @@ void Memory_Init( void )
+ 	poolchain = NULL;
+ 	poolcount = 0;
+ }
++
++/*
++========================
++Rig_Mem_f
++
++The Linux test rig only (scripts/ios/rig/memstat.patch; the iOS build never
++has it): every pool's exact size and allocation count, the C heap in use,
++and with "sites" the biggest allocation sites of each pool, so the rig can
++diff them lap against lap.
++========================
++*/
++#include <malloc.h>
++size_t __sanitizer_get_current_allocated_bytes( void ) __attribute__(( weak ));
++static void Rig_Mem_f( void )
++{
++	qboolean sites = Cmd_Argc() > 1 && !Q_strcmp( Cmd_Argv( 1 ), "sites" );
++	size_t heap, npools = 0, total = 0;
++	struct mallinfo2 mi = mallinfo2();
++
++	heap = __sanitizer_get_current_allocated_bytes ? __sanitizer_get_current_allocated_bytes() : mi.uordblks + mi.hblkhd;
++
++	for( size_t i = 0; i < poolcount; i++ )
++	{
++		mempool_t *pool = &poolchain[i];
++		size_t nbig = 0, nsmall = 0;
++
++		if( !pool->filename )
++			continue;
++
++		for( memheader_t *mem = pool->chain; mem; mem = mem->next ) nbig++;
++		for( memheader_small_t *mem = pool->chain_small; mem; mem = mem->next ) nsmall++;
++		npools++;
++		total += pool->totalsize;
++		Con_Printf( "RIGPOOL\t%s\t%zu\t%zu\t%zu\t%s:%i\n", pool->name, pool->totalsize, pool->realsize, nbig + nsmall, pool->filename, pool->fileline );
++
++		if( sites )
++		{
++			// aggregate big allocations by call site
++			enum { NS = 1024 };
++			static struct { const char *f; int l; size_t n, sz; } s[NS];
++			int used = 0;
++
++			memset( s, 0, sizeof( s ));
++			for( memheader_t *mem = pool->chain; mem; mem = mem->next )
++			{
++				int j;
++				for( j = 0; j < used; j++ )
++					if( s[j].f == mem->filename && s[j].l == mem->fileline )
++						break;
++				if( j == used )
++				{
++					if( used == NS ) continue;
++					s[used].f = mem->filename; s[used].l = mem->fileline; used++;
++				}
++				s[j].n++; s[j].sz += mem->size;
++			}
++			for( int j = 0; j < used; j++ )
++				Con_Printf( "RIGSITE\t%s\t%s:%i\t%zu\t%zu\n", pool->name, s[j].f, s[j].l, s[j].n, s[j].sz );
++			if( nsmall )
++			{
++				size_t sz = 0;
++				for( memheader_small_t *mem = pool->chain_small; mem; mem = mem->next ) sz += mem->size;
++				Con_Printf( "RIGSITE\t%s\t<small>:0\t%zu\t%zu\n", pool->name, nsmall, sz );
++			}
++		}
++	}
++	Con_Printf( "RIGMEM\theap=%zu\tarena=%zu\tmmap=%zu\tpools=%zu\tpooltotal=%zu\n", heap, mi.uordblks, mi.hblkhd, npools, total );
++}
++
++void Rig_Mem_Init( void )
++{
++	Cmd_AddCommand( "rig_mem", Rig_Mem_f, "rig only: exact pools, sites and heap" );
++}

@@ -34,16 +34,16 @@ if [ ! -d "$RIG/data/valve/maps" ]; then
 	unzip -q -o "$RIG/halflife-all.zip" -d "$RIG/data"
 fi
 
-# the engine: a copy of this tree with the rig's stdin patch (the iOS build
+# the engine: a copy of this tree with the rig's stdin and memstat patches (the iOS build
 # never has it), so console commands can come in through stdin
 rm -rf "$B/src"; mkdir -p "$B"
 git -C "$SRC" worktree prune
 cp -a "$SRC" "$B/src"
-( cd "$B/src" && git apply scripts/ios/rig/stdin.patch )
+( cd "$B/src" && git apply scripts/ios/rig/stdin.patch scripts/ios/rig/memstat.patch )
 T=asan; [ "$KIND" = plain ] && T=fast
 ( cd "$B/src" && ./waf configure -8 -T "$T" --enable-gles3compat -o "$B/out" >"$B/configure.log" 2>&1 \
 	&& ./waf build install -o "$B/out" --destdir="$W" -j"$(nproc)" >"$B/build.log" 2>&1 ) \
-	|| { tail -30 "$B/configure.log" "$B/build.log"; exit 1; }
+	|| { tail -n 30 "$B/configure.log" "$B/build.log"; exit 1; }
 
 # the games' code: the branches CI builds, with the iOS patches
 . "$SRC/scripts/ios/patch_hlsdk.sh"
@@ -51,7 +51,7 @@ for pair in master:valve opfor:gearbox bshift:bshift; do
 	br=${pair%%:*}; dir=${pair##*:}; hs="$B/hlsdk-$br"
 	[ -d "$hs" ] || git clone -q --depth 1 --recursive --shallow-submodules -b "$br" https://github.com/FWGS/hlsdk-portable "$hs"
 	git -C "$hs" checkout -q -- . ; patch_hlsdk_ammo "$hs"
-	( cd "$hs" && ./waf configure -8 -T "$T" -o build >/dev/null && ./waf build -o build -j"$(nproc)" >"$hs.log" 2>&1 ) || { tail -30 "$hs.log"; exit 1; }
+	( cd "$hs" && ./waf configure -8 -T "$T" -o build >/dev/null && ./waf build -o build -j"$(nproc)" >"$hs.log" 2>&1 ) || { tail -n 30 "$hs.log"; exit 1; }
 	mkdir -p "$W/$dir/dlls" "$W/$dir/cl_dlls"
 	cp "$hs"/build/dlls/*_amd64.so "$W/$dir/dlls/"; cp "$hs"/build/cl_dll/client_amd64.so "$W/$dir/cl_dlls/"
 done
