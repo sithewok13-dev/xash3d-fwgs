@@ -676,8 +676,16 @@ static qboolean DirectoryExtract( file_t *pFile, int fileCount )
 		file_t	*pCopy;
 
 		// filename can only be as long as a map name + extension
-		FS_Read( pFile, szName, MAX_OSPATH );
-		FS_Read( pFile, &fileSize, sizeof( int ));
+		// a cut-off or broken save: stop at its end, or a garbage count
+		// writes garbage files for ever (the load never returns)
+		if( FS_Read( pFile, szName, MAX_OSPATH ) != MAX_OSPATH
+			|| FS_Read( pFile, &fileSize, sizeof( int )) != sizeof( int )
+			|| fileSize < 0 || !szName[0] )
+		{
+			Con_Printf( S_ERROR "%s: the save is cut off or corrupted\n", __func__ );
+			return false;
+		}
+		szName[MAX_OSPATH - 1] = '\0';
 		Q_snprintf( fileName, sizeof( fileName ), DEFAULT_SAVE_DIRECTORY "%s", szName );
 		COM_FixSlashes( fileName );
 
